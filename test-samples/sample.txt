@@ -1,0 +1,34 @@
+Sample text with various PII types for testing:
+
+Contact Information:
+- Email: <EMAIL_ADDRESS>
+- Phone: <PHONE_NUMBER>
+- Phone: <PHONE_NUMBER>
+
+Personal Information:
+- Name: Jane Smith
+- Name: Robert Johnson
+- SSN: 123-45-6789
+- SSN: 987-65-4321
+
+Financial Information:
+- Credit Card: 4532-1234-5678-9010
+- Credit Card: 5425-2334-3010-9903
+
+Location Information:
+- Address: 123 Main Street, New York, NY 10001
+- City: San Francisco
+
+Additional Data:
+- IP Address: 192.168.1.1
+- Date: January 15, 2024
+
+Mixed Content:
+Please contact Dr. Emily Brown at <EMAIL_ADDRESS> or call her office at 
+<PHONE_NUMBER>. Her patient ID is 987654321 and the appointment is scheduled for 
+March 20, 2024 at the Boston Medical Center.
+
+For billing inquiries, use credit card ending in 9010 or send a check to:
+Medical Billing Department
+456 Healthcare Drive
+Los Angeles, CA 90001

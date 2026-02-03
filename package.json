@@ -1,0 +1,221 @@
+{
+  "name": "pii-masking-extension",
+  "displayName": "PII Masking with Presidio",
+  "description": "Detect and mask Personally Identifiable Information (PII) using Microsoft Presidio. Supports Docker and Python runtimes with custom pattern detection for API keys, tokens, and secrets.",
+  "version": "0.0.2",
+  "publisher": "pii-extension",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "keywords": [
+    "pii",
+    "privacy",
+    "masking",
+    "anonymization",
+    "presidio",
+    "security",
+    "api-keys",
+    "secrets",
+    "redaction",
+    "gdpr"
+  ],
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "piiExtension.setup",
+        "title": "PII Masking: Setup Python Environment"
+      },
+      {
+        "command": "piiExtension.setupDocker",
+        "title": "PII Masking: Setup Docker Environment"
+      },
+      {
+        "command": "piiExtension.detectPII",
+        "title": "PII Masking: Detect PII in Document"
+      },
+      {
+        "command": "piiExtension.maskPII",
+        "title": "PII Masking: Mask PII in Document"
+      },
+      {
+        "command": "piiExtension.maskSelection",
+        "title": "PII Masking: Mask PII in Selection"
+      },
+      {
+        "command": "piiExtension.managePatterns",
+        "title": "PII Masking: Manage Custom Patterns"
+      },
+      {
+        "command": "piiExtension.switchRuntime",
+        "title": "PII Masking: Switch Runtime (Docker/Python)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pii-masking-sidebar",
+          "title": "PII Masking",
+          "icon": "media/shield.svg"
+        }
+      ]
+    },
+    "views": {
+      "pii-masking-sidebar": [
+        {
+          "type": "webview",
+          "id": "piiMasking.settingsPanel",
+          "name": "PII Settings"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PII Masking",
+      "properties": {
+        "piiMasking.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python executable"
+        },
+        "piiMasking.entities": {
+          "type": "array",
+          "default": [
+            "PERSON",
+            "EMAIL_ADDRESS",
+            "PHONE_NUMBER",
+            "CREDIT_CARD",
+            "US_SSN",
+            "US_PASSPORT",
+            "US_DRIVER_LICENSE",
+            "US_ITIN",
+            "US_BANK_NUMBER",
+            "LOCATION",
+            "IBAN_CODE",
+            "IP_ADDRESS",
+            "URL",
+            "DATE_TIME",
+            "NRP",
+            "MEDICAL_LICENSE",
+            "CRYPTO"
+          ],
+          "description": "PII entities to detect (includes all customer data types by default)"
+        },
+        "piiMasking.maskingPattern": {
+          "type": "string",
+          "default": "replace",
+          "enum": [
+            "replace",
+            "redact",
+            "hash"
+          ],
+          "description": "Masking pattern to use"
+        },
+        "piiMasking.runtime": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "docker",
+            "python"
+          ],
+          "description": "Runtime mode: auto (try Docker, fall back to Python), docker, or python"
+        },
+        "piiMasking.customPatterns": {
+          "type": "array",
+          "default": [
+            {
+              "name": "AWS_ACCESS_KEY",
+              "pattern": "AKIA[0-9A-Z]{16}",
+              "score": 0.95,
+              "description": "AWS Access Key ID"
+            },
+            {
+              "name": "GITHUB_TOKEN",
+              "pattern": "ghp_[a-zA-Z0-9]{36}",
+              "score": 0.95,
+              "description": "GitHub Personal Access Token"
+            },
+            {
+              "name": "STRIPE_SECRET_KEY",
+              "pattern": "sk_live_[a-zA-Z0-9]{24,}",
+              "score": 0.95,
+              "description": "Stripe Secret API Key"
+            },
+            {
+              "name": "OPENAI_API_KEY",
+              "pattern": "sk-[a-zA-Z0-9]{48}",
+              "score": 0.90,
+              "description": "OpenAI API Key"
+            },
+            {
+              "name": "JWT_TOKEN",
+              "pattern": "eyJ[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}",
+              "score": 0.85,
+              "description": "JSON Web Token"
+            },
+            {
+              "name": "GOOGLE_API_KEY",
+              "pattern": "AIza[0-9A-Za-z\\-_]{35}",
+              "score": 0.90,
+              "description": "Google API Key"
+            },
+            {
+              "name": "SLACK_TOKEN",
+              "pattern": "xox[baprs]-[0-9]{10,13}-[0-9]{10,13}-[a-zA-Z0-9]{24,}",
+              "score": 0.95,
+              "description": "Slack API Token"
+            }
+          ],
+          "description": "Custom regex patterns for detecting tokens, API keys, and other sensitive data. Modify this list to add/remove patterns!",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Pattern name (e.g., MY_API_KEY)"
+              },
+              "pattern": {
+                "type": "string",
+                "description": "Regex pattern to match"
+              },
+              "score": {
+                "type": "number",
+                "description": "Confidence score (0.0-1.0)",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "description": {
+                "type": "string",
+                "description": "Optional description of what this pattern detects"
+              }
+            },
+            "required": [
+              "name",
+              "pattern"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.9"
+  }
+}

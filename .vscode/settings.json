@@ -1,0 +1,68 @@
+{
+    "piiMasking.runtime": "docker",
+    "piiMasking.enableTokenPatterns": false,
+    "piiMasking.customPatterns": [
+        {
+            "name": "AWS_ACCESS_KEY",
+            "pattern": "AKIA[0-9A-Z]{16}",
+            "score": 0.95
+        },
+        {
+            "name": "GITHUB_TOKEN",
+            "pattern": "ghp_[a-zA-Z0-9]{30,}",
+            "score": 0.95
+        },
+        {
+            "name": "STRIPE_SECRET_KEY",
+            "pattern": "sk_live_[a-zA-Z0-9]{20,}",
+            "score": 0.95
+        },
+        {
+            "name": "OPENAI_API_KEY",
+            "pattern": "sk-[a-zA-Z0-9\\-]{20,}",
+            "score": 0.90
+        },
+        {
+            "name": "JWT_TOKEN",
+            "pattern": "eyJ[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}",
+            "score": 0.95
+        },
+        {
+            "name": "GOOGLE_API_KEY",
+            "pattern": "AIza[0-9A-Za-z\\-_]{35}",
+            "score": 0.90
+        },
+        {
+            "name": "BEARER_TOKEN",
+            "pattern": "Bearer [A-Za-z0-9\\-._~+/]+=*",
+            "score": 0.85
+        }
+    ],
+    "piiMasking.maskingPattern": "replace",
+    "piiMasking.entities": [
+        "PERSON",
+        "EMAIL_ADDRESS",
+        "PHONE_NUMBER",
+        "CREDIT_CARD",
+        "US_SSN",
+        "US_PASSPORT",
+        "US_DRIVER_LICENSE",
+        "US_ITIN",
+        "US_BANK_NUMBER",
+        "LOCATION",
+        "IBAN_CODE",
+        "IP_ADDRESS",
+        "URL",
+        "DATE_TIME",
+        "NRP",
+        "MEDICAL_LICENSE",
+        "CRYPTO",
+        "AWS_ACCESS_KEY",
+        "GITHUB_TOKEN",
+        "STRIPE_SECRET_KEY",
+        "OPENAI_API_KEY",
+        "JWT_TOKEN",
+        "GOOGLE_API_KEY",
+        "BEARER_TOKEN"
+    ]
+}

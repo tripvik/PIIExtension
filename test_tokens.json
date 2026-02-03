@@ -1,0 +1,17 @@
+{
+    "text": "AWS Key: AKIAIOSFODNN7EXAMPLE, GitHub: ghp_1234567890abcdefghijklmnopqrstuvwx, Email: john@example.com",
+    "entities": [],
+    "masking_pattern": "replace",
+    "custom_patterns": [
+        {
+            "name": "AWS_ACCESS_KEY",
+            "pattern": "AKIA[0-9A-Z]{16}",
+            "score": 0.95
+        },
+        {
+            "name": "GITHUB_TOKEN",
+            "pattern": "ghp_[a-zA-Z0-9]{36}",
+            "score": 0.95
+        }
+    ]
+}

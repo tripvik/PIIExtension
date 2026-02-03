@@ -1,0 +1,15 @@
+node_modules/
+out/
+.vscode-test/
+*.vsix
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/

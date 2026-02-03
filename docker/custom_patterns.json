@@ -1,0 +1,88 @@
+{
+    "API_TOKENS": {
+        "AWS_ACCESS_KEY": {
+            "pattern": "AKIA[0-9A-Z]{16}",
+            "score": 0.95,
+            "description": "AWS Access Key ID"
+        },
+        "GITHUB_TOKEN": {
+            "pattern": "ghp_[a-zA-Z0-9]{36}",
+            "score": 0.95,
+            "description": "GitHub Personal Access Token"
+        },
+        "GITHUB_OAUTH": {
+            "pattern": "gho_[a-zA-Z0-9]{36}",
+            "score": 0.95,
+            "description": "GitHub OAuth Token"
+        },
+        "STRIPE_SECRET_KEY": {
+            "pattern": "sk_live_[a-zA-Z0-9]{24,}",
+            "score": 0.95,
+            "description": "Stripe Secret Key"
+        },
+        "STRIPE_PUBLISHABLE_KEY": {
+            "pattern": "pk_live_[a-zA-Z0-9]{24,}",
+            "score": 0.90,
+            "description": "Stripe Publishable Key"
+        },
+        "OPENAI_API_KEY": {
+            "pattern": "sk-[a-zA-Z0-9]{48}",
+            "score": 0.90,
+            "description": "OpenAI API Key"
+        },
+        "SLACK_TOKEN": {
+            "pattern": "xox[baprs]-[0-9]{10,13}-[0-9]{10,13}-[a-zA-Z0-9]{24,}",
+            "score": 0.95,
+            "description": "Slack Token"
+        },
+        "GOOGLE_API_KEY": {
+            "pattern": "AIza[0-9A-Za-z\\-_]{35}",
+            "score": 0.90,
+            "description": "Google API Key"
+        },
+        "TWILIO_API_KEY": {
+            "pattern": "SK[a-z0-9]{32}",
+            "score": 0.90,
+            "description": "Twilio API Key"
+        }
+    },
+    "HEADERS": {
+        "BEARER_TOKEN": {
+            "pattern": "Bearer\\s+[a-zA-Z0-9\\-._~+/]+=*",
+            "score": 0.80,
+            "description": "Bearer Authorization Token"
+        },
+        "BASIC_AUTH": {
+            "pattern": "Basic\\s+[a-zA-Z0-9+/=]{20,}",
+            "score": 0.85,
+            "description": "Basic Authentication Header"
+        },
+        "API_KEY_HEADER": {
+            "pattern": "(?i)(x-api-key|api-key|apikey):\\s*[a-zA-Z0-9\\-_]{20,}",
+            "score": 0.80,
+            "description": "API Key Header"
+        },
+        "AUTHORIZATION_HEADER": {
+            "pattern": "(?i)authorization:\\s*[a-zA-Z0-9\\-._~+/= ]{20,}",
+            "score": 0.75,
+            "description": "Authorization Header"
+        }
+    },
+    "SECRETS": {
+        "PRIVATE_KEY": {
+            "pattern": "-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----",
+            "score": 0.95,
+            "description": "Private Key"
+        },
+        "JWT_TOKEN": {
+            "pattern": "eyJ[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}",
+            "score": 0.85,
+            "description": "JSON Web Token"
+        },
+        "GENERIC_API_KEY": {
+            "pattern": "(?i)(api[_-]?key|apikey|api[_-]?secret)['\"]?\\s*[:=]\\s*['\"]?([a-zA-Z0-9\\-_]{20,})",
+            "score": 0.70,
+            "description": "Generic API Key Pattern"
+        }
+    }
+}

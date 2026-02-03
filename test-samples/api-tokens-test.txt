@@ -1,0 +1,19 @@
+# Test file for API tokens and secrets
+
+API Keys and Tokens:
+- AWS Access Key: AKIAIOSFODNN7EXAMPLE
+- GitHub Token: ghp_1234567890abcdefghijklmnopqrstuvwx
+- Stripe Secret: sk_live_4eC39HqLyjWDarjtT1zdp7dc  
+- OpenAI Key: sk-proj-1234567890abcdefghijklmnopqrstuvwxyz123456
+- Google API: AIzaSyDaGmWKa4JsXMeWq7TxSc9pYZJK1234567
+
+Headers and Auth:
+- Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiam9obiJ9.sig
+- x-api-key: abc123def456ghi789jkl012mno345pqr678
+
+Secrets:
+- JWT: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U
+
+Mixed with standard PII:
+Contact john.doe@example.com with API key AKIAIOSFODNN7EXAMPLE
+Call 555-123-4567 or use token ghp_1234567890abcdefghijklmnopqrstuvwx

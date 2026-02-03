@@ -1,0 +1,12 @@
+{
+    "text": "AWS: AKIAIOSFODNN7EXAMPLE",
+    "entities": [],
+    "masking_pattern": "replace",
+    "custom_patterns": [
+        {
+            "name": "AWS_ACCESS_KEY",
+            "pattern": "AKIA[0-9A-Z]{16}",
+            "score": 0.95
+        }
+    ]
+}
